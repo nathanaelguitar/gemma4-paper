@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tables — Gemma 4 campaign record</title>
+<meta name="description" content="A source-mapped record of a Gemma 4 31B developer-agent tuning campaign that did not beat its base model.">
+<style>
+:root{
+  --ink:#17242c; --muted:#5c6f78; --rule:#d8e0e4; --accent:#8c4a34;
+  --bg:#fbfaf7; --panel:#f3f1ea; --maxw:47rem;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.62}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,74,52,.28)}
+a:hover{border-bottom-color:var(--accent)}
+.layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.2rem;
+  max-width:82rem;margin:0 auto;padding:3rem 2rem 6rem}
+@media(max-width:60rem){.layout{grid-template-columns:1fr;gap:1.5rem;padding:1.5rem 1.2rem 4rem}}
+nav.toc{position:sticky;top:2rem;align-self:start;font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,sans-serif;
+  font-size:.79rem;line-height:1.5;max-height:calc(100vh - 4rem);overflow:auto}
+nav.toc .brand{font-weight:700;font-size:.82rem;letter-spacing:.02em;margin-bottom:.9rem;color:var(--ink)}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:.3rem 0}
+nav.toc a{color:var(--muted);border:0;display:block}
+nav.toc a:hover{color:var(--accent)}
+nav.toc .sec{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--rule)}
+main{min-width:0}
+h1{font-size:2.05rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .6rem;font-weight:700}
+h2{font-size:1.3rem;margin:3rem 0 .9rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-weight:700}
+h3{font-size:1.05rem;margin:2rem 0 .6rem;font-weight:700}
+p{margin:0 0 1rem}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 2.2rem;
+  font-family:ui-sans-serif,-apple-system,sans-serif}
+.abstract{background:var(--panel);padding:1.6rem 1.8rem;border-radius:3px;margin:0 0 2.4rem}
+.abstract h2{border:0;margin:0 0 .7rem;padding:0;font-size:.82rem;letter-spacing:.09em;
+  text-transform:uppercase;font-family:ui-sans-serif,sans-serif;color:var(--muted)}
+.abstract p{font-size:.97rem}
+.abstract p:last-child{margin-bottom:0}
+.abstract+h2{margin-top:2.2rem}
+table{border-collapse:collapse;width:100%;margin:1.4rem 0 2rem;font-size:.86rem;
+  font-family:ui-sans-serif,-apple-system,sans-serif;display:block;overflow-x:auto}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:.5rem .7rem;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:.48rem .7rem;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;
+  background:rgba(23,36,44,.055);padding:.1em .32em;border-radius:2px}
+pre{background:#22292d;color:#e8ece8;padding:1rem 1.1rem;border-radius:3px;overflow-x:auto;font-size:.8rem}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:2.2rem 0}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:2px;background:#fff}
+figcaption{font-family:ui-sans-serif,sans-serif;font-size:.79rem;color:var(--muted);margin-top:.6rem}
+.figgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+@media(max-width:50rem){.figgrid{grid-template-columns:1fr}}
+blockquote{margin:1.4rem 0;padding-left:1.1rem;border-left:2px solid var(--rule);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{font-family:ui-sans-serif,sans-serif;font-size:.8rem;color:var(--muted);
+  border-top:1px solid var(--rule);margin-top:3.4rem;padding-top:1.2rem}
+.foot a{margin-right:1.1rem}
+</style></head>
+<body><div class="layout">
+<nav class="toc">
+<div class="brand">Gemma 4 campaign record</div>
+<ol><li><a href="#t-archive-index">archive index</a></li><li><a href="#t-cost-accounting">cost accounting</a></li><li><a href="#t-data-call-counts">data call counts</a></li><li><a href="#t-instrument-claims-status">instrument claims status</a></li><li><a href="#t-results-nine-task">results nine task</a></li><li><a href="#t-results-v8-screen">results v8 screen</a></li></ol>
+<div class="sec"><a href="index.html">← Paper</a><br><a href="sources.html">Source map</a></div>
+</nav>
+<main><h1>Tables</h1><p class='sub'>Standalone result, data, instrument-status, cost, and archive tables.</p><h1 id="drive-archive-index">Drive archive index</h2>
+<p>This index records the Drive inventory at shutdown close. Object counts and byte totals are recursive
+<code>rclone size</code> results; aggregate rows include the child locations and must not be added to them. The
+<code>gemma4-paper-20261202</code> row is the inventory before this final-pass sync, so the updated paper tree and
+source map increase its stored count and size. The four top-level folders hold 3,399 objects and
+31,226,756,201 bytes, or 29.082 GiB. The per-location byte totals below sum to that figure.</p>
+<p>Three RunPod storages are absent from this index because they were never archived: the 100 GB
+pod-local volumes on <code>bdf9lq597lx6vv</code> and <code>k20dyguyq84pje</code>, and the 150 GB network volume <code>qt777odehp</code>.
+All three were deleted on 2026-12-02 after they proved unreadable, leaving RunPod at $0.0000/hr.</p>
+<table>
+<thead>
+<tr>
+<th>Drive location</th>
+<th style="text-align: right;">Objects</th>
+<th style="text-align: right;">Bytes</th>
+<th>What it holds</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gdrive:gemma4-adapters/2026-12-02-v8/</code></td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">2,996,580,631</td>
+<td>Four v8 checkpoints, submission bundles, training logs, and the archive manifest.</td>
+<td><code>rclone size</code>; the Drive manifest records all four checkpoints SHA-256 verified against the source pod, 7/7 files per checkpoint. It lists 37 payload objects; the recursive inventory also counts the manifest.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-recovered-20261202/</code></td>
+<td style="text-align: right;">2,425</td>
+<td style="text-align: right;">9,836,834,777</td>
+<td>Five recovered pod or Spark collection archives listed below.</td>
+<td><code>rclone size</code>; object count and byte total match the close inventory in SHUTDOWN-FACTS.md. The child rows sum to this aggregate.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-recovered-20261202/gemma4-optfix-1201/</code></td>
+<td style="text-align: right;">647</td>
+<td style="text-align: right;">1,695,657,230</td>
+<td>Optfix recovery material, as named in Drive.</td>
+<td><code>rclone size</code>; shutdown facts record SHA-256 verification of optfix checkpoint-56 and checkpoint-60 with optimizer state, but do not map those files to a specific subfolder.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-recovered-20261202/gemma4-rft-cycle5-a100-12010128/</code></td>
+<td style="text-align: right;">627</td>
+<td style="text-align: right;">2,343,121,762</td>
+<td>Cycle5 A100 run output.</td>
+<td><code>rclone size</code>; shutdown facts record that the output was copied and hash-verified before pod termination.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-recovered-20261202/nnrtv6-collect-1201/</code></td>
+<td style="text-align: right;">742</td>
+<td style="text-align: right;">2,962,167,772</td>
+<td>The 436 MiB <code>unique-artifacts.tar.gz</code> plus the collection, logs, manifest, stage2, and Neon-verification subtrees.</td>
+<td><code>rclone size</code>; the tarball's SHA-256 matched on the pod, Mac, and Drive. The tarball has 2,549 entries.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-recovered-20261202/optfix-1201-volume/</code></td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">2,829,517,335</td>
+<td>Optfix volume archive, as named in Drive.</td>
+<td><code>rclone size</code>; shutdown facts record SHA-256 verification of optfix checkpoint-56 and checkpoint-60 with optimizer state, but do not map those files to a specific subfolder.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-recovered-20261202/spark-collect-backup-v1/</code></td>
+<td style="text-align: right;">391</td>
+<td style="text-align: right;">6,370,678</td>
+<td>Spark collector backup, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest or further content attribution is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/</code></td>
+<td style="text-align: right;">923</td>
+<td style="text-align: right;">18,393,268,272</td>
+<td>Fifteen archive folders and one root-level ZIP, listed below.</td>
+<td><code>rclone size</code> and <code>rclone lsjson</code>; object count and byte total match the close inventory in SHUTDOWN-FACTS.md. The child rows sum to this aggregate.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/adapter/</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">489,868,943</td>
+<td>Adapter archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/compaction-teacher-20261201/</code></td>
+<td style="text-align: right;">259</td>
+<td style="text-align: right;">2,990,991</td>
+<td>Compaction-teacher archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle2-20261130/</code></td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">3,198,438,322</td>
+<td>Cycle2 archive; the final adapter directory contains the ilmn8 recovery.</td>
+<td><code>rclone size</code>; <code>SHA256SUMS</code> was checked before termination and returned <code>OK</code> for all seven adapter files.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle3-20261130/</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,862,504</td>
+<td>Cycle3 archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle3-target410-20261130/</code></td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1,968,998,739</td>
+<td>Cycle3 target410 archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle4-20261130/</code></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1,310,293,120</td>
+<td>Cycle4 archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle4-assistant-after-edit-20261130/</code></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">247,732</td>
+<td>Cycle4 assistant-after-edit archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle5-20261201/</code></td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">3,297,269,724</td>
+<td>Cycle5 archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/cycle5-final-smoke7-20261201/</code></td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">68,832,051</td>
+<td>Cycle5 final-smoke7 archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/exact-eval-pack/</code></td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">3,784,620,018</td>
+<td>Exact-evaluation package, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/next-eval-c2/</code></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">257,218</td>
+<td>Next-evaluation cycle2 package, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/optfix-20261201/</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">452,783,765</td>
+<td>Optfix archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/qa-bundle-20261130/</code></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">256,363</td>
+<td>QA bundle, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/submission-ready-20261201/</code></td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">820,825,484</td>
+<td>Submission-ready archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/winners5-halflr-20261201/</code></td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">2,505,872,277</td>
+<td>Winners5 half-learning-rate archive, as named in Drive.</td>
+<td><code>rclone size</code>; no separate per-file digest is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-rlvr-outage-20261129/kaggle-candidate-probe2.zip</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">489,851,021</td>
+<td>Root-level Kaggle candidate probe ZIP.</td>
+<td><code>rclone lsjson</code> reports the object name and byte size; no content hash is recorded in SHUTDOWN-FACTS.md.</td>
+</tr>
+<tr>
+<td><code>gdrive:gemma4-paper-20261202/</code></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">72,521</td>
+<td>Paper tree, SOURCES.md, and REPORT.md as listed at shutdown close.</td>
+<td><code>rclone size</code> at close; the updated paper and source map are synchronized separately after this inventory.</td>
+</tr>
+</tbody>
+</table><h1 id="realized-dollar-cost-evidence-ledger">Realized dollar-cost evidence ledger</h2>
+<p>No bars or dollar amounts are drawn because no realized USD total was found for these arms. “Not measured” does not mean free or zero cost.</p>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Measured training or evaluation timing</th>
+<th>Realized USD cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31B QLoRA checkpoints through step 190</td>
+<td>Not measured in retained primary run log</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>v8 serve-shaped QLoRA through logged step 49</td>
+<td>216.5–245.9 seconds per step in retained log</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Nine-task evaluation</td>
+<td>Per-task results and protocol limits retained; total bill not retained</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>v8 four-task evaluation</td>
+<td>Wall seconds retained per arm; total bill not retained</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Kaggle submission 59254452</td>
+<td>Submission receipt/bill not retained in the reviewed dashboard snapshot</td>
+<td>Not measured</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence: S03, S04, S06, S13, S14, and S15 in SOURCES.md.</p><h1 id="tool-call-counts-in-the-31b-training-snapshot">Tool-call counts in the 31B training snapshot</h2>
+<p>Counts are actual tool-call objects parsed from the 1,896-row training JSON on Spark. The zero for submit_patch is a measured count. “Declared by all prompts” is a separate prompt audit.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th style="text-align: right;">Training call count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run_command</td>
+<td style="text-align: right;">10,713</td>
+</tr>
+<tr>
+<td>read_file</td>
+<td style="text-align: right;">5,405</td>
+</tr>
+<tr>
+<td>edit_file</td>
+<td style="text-align: right;">4,585</td>
+</tr>
+<tr>
+<td>write_file</td>
+<td style="text-align: right;">2,095</td>
+</tr>
+<tr>
+<td>submit_patch</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Total calls</td>
+<td style="text-align: right;">22,798</td>
+</tr>
+<tr>
+<td>Rows whose final action is assistant prose</td>
+<td style="text-align: right;">1,891 / 1,896</td>
+</tr>
+<tr>
+<td>Prompts declaring submit_patch</td>
+<td style="text-align: right;">1,896 / 1,896</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence: S07 and S09 in SOURCES.md. The source JSON remains on Spark; the SHA-256 and read-only aggregation path are recorded there.</p><h1 id="instrument-claims-and-retained-evidence">Instrument claims and retained evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Instrument or claim</th>
+<th>Brief/summary value</th>
+<th>Evidence in this report</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nine-task 31B base/checkpoint comparison</td>
+<td>4/9, 3/9, 2/9, 1/9, 1/9</td>
+<td>Verified shard JSONs, result review, and corrected Spark mechanism report</td>
+<td>Primary verified result</td>
+</tr>
+<tr>
+<td>Smoke7 comparison</td>
+<td>Base 2/7; six candidates 2/7</td>
+<td>Dashboard and closeout summaries; no task records located</td>
+<td>Reported aggregate, not independently verified</td>
+</tr>
+<tr>
+<td>v8 fixed four-task screen</td>
+<td>Base 1/4; steps 10/20/30/40 2/4, 1/4, 1/4, 2/4</td>
+<td>Raw records for base, step 10, step 20, step 40; committed summary for step 30</td>
+<td>Mixed primary and secondary</td>
+</tr>
+<tr>
+<td>v8 four-task replicate</td>
+<td>Step 10 2/4</td>
+<td>Findings note; raw replicate records absent locally</td>
+<td>Secondary summary</td>
+</tr>
+<tr>
+<td>v8 four unseen tasks</td>
+<td>Base 2/4; adapter 2/4</td>
+<td>Archive manifest only; no task IDs or per-task records</td>
+<td>Unverified tie</td>
+</tr>
+<tr>
+<td>E4B 72-episode panel</td>
+<td>Base 2/24; control 3/24; treatment 2/24</td>
+<td>Claim in BRIEF.md; no primary panel artifacts located</td>
+<td>Unverified; excluded from analysis</td>
+</tr>
+<tr>
+<td>100/300/1000 data-size targets</td>
+<td>Target sizes</td>
+<td>BRIEF.md only; no corresponding data trials located</td>
+<td>Results not measured</td>
+</tr>
+<tr>
+<td>Kaggle 59254452 at deadline</td>
+<td>Pending about ten hours; claimed 403</td>
+<td>Time-stamped dashboard has “not reported”; no final API response located</td>
+<td>Final duration/status unverified</td>
+</tr>
+<tr>
+<td>Dollar cost</td>
+<td>Per-arm costs requested</td>
+<td>No realized cost ledger for key runs located</td>
+<td>Not measured</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence: S06, S12, S15, S16, and S24 in SOURCES.md.</p><h1 id="nine-task-debugging-instrument">Nine-task debugging instrument</h2>
+<p>Outcome is patch-bound verified resolution. Every checkpoint score is a model state on the same nine-task instrument; the 31B base is the untuned reference. The change column gives a difference in resolved tasks from the preceding checkpoint.</p>
+<table>
+<thead>
+<tr>
+<th>Model state</th>
+<th style="text-align: right;">Resolved</th>
+<th>Verified solved tasks</th>
+<th>Change from previous row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Untuned 31B base</td>
+<td style="text-align: right;">4/9</td>
+<td>fastapi_5624; fastapi_14077; rich_3718; rich_3676</td>
+<td>—</td>
+</tr>
+<tr>
+<td>QLoRA step 50</td>
+<td style="text-align: right;">3/9</td>
+<td>fastapi_14077; rich_3718; rich_3676</td>
+<td>−1; lost fastapi_5624</td>
+</tr>
+<tr>
+<td>QLoRA step 100</td>
+<td style="text-align: right;">2/9</td>
+<td>fastapi_14077; rich_3718</td>
+<td>−1; lost rich_3676</td>
+</tr>
+<tr>
+<td>QLoRA step 150</td>
+<td style="text-align: right;">1/9</td>
+<td>fastapi_14077</td>
+<td>−1; lost rich_3718</td>
+</tr>
+<tr>
+<td>QLoRA step 190</td>
+<td style="text-align: right;">1/9</td>
+<td>fastapi_14077</td>
+<td>tie</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence: S03 and S09 in SOURCES.md. The corrected step-150 total is 1/9.</p><h1 id="paired-four-task-serve-shaped-screen">Paired four-task serve-shaped screen</h2>
+<p>The fixed official-prompt tasks were fastapi_14492, rich_3006, fastapi_15763, and rich_3935. The instrument is a screen, not a competition score. “Secondary summary” identifies rows whose raw episode records were not present in the retained local evidence tree.</p>
+<table>
+<thead>
+<tr>
+<th>Model or prompt condition</th>
+<th style="text-align: right;">Resolved</th>
+<th>Resolved tasks</th>
+<th>Evidence status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Untuned base, official prompt</td>
+<td style="text-align: right;">1/4</td>
+<td>fastapi_14492</td>
+<td>summary and raw records retained</td>
+</tr>
+<tr>
+<td>v8 step 10, official prompt</td>
+<td style="text-align: right;">2/4</td>
+<td>fastapi_14492; rich_3006</td>
+<td>summary and raw records retained</td>
+</tr>
+<tr>
+<td>v8 step 20, official prompt</td>
+<td style="text-align: right;">1/4</td>
+<td>fastapi_14492</td>
+<td>summary and raw records retained</td>
+</tr>
+<tr>
+<td>v8 step 30, official prompt</td>
+<td style="text-align: right;">1/4</td>
+<td>fastapi_14492</td>
+<td>committed analysis summary; raw records absent locally</td>
+</tr>
+<tr>
+<td>v8 step 40, official prompt</td>
+<td style="text-align: right;">2/4</td>
+<td>fastapi_14492; rich_3006</td>
+<td>summary and raw records retained</td>
+</tr>
+<tr>
+<td>Base + tool-discipline guard</td>
+<td style="text-align: right;">2/4</td>
+<td>fastapi_14492; rich_3006</td>
+<td>summary and raw records retained</td>
+</tr>
+<tr>
+<td>v8 step 10 + guard</td>
+<td style="text-align: right;">1/4</td>
+<td>fastapi_14492; two null outcomes</td>
+<td>committed analysis summary</td>
+</tr>
+<tr>
+<td>v8 step 10, four-task replicate</td>
+<td style="text-align: right;">2/4</td>
+<td>recorded as same pair</td>
+<td>committed analysis summary; raw records absent locally</td>
+</tr>
+<tr>
+<td>Base vs adapter, four additional tasks</td>
+<td style="text-align: right;">2/4 vs 2/4</td>
+<td>not listed in retained manifest</td>
+<td>archive-manifest claim only</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence: S04, S05, and S15 in SOURCES.md. Base, step 10, step 20, and step 40 raw summaries/records are retained. Step 30 and the replicate are reported by a committed findings note. The four-task unseen tie appears in the archive manifest without raw records or task identities.</p></main>
+</div></body></html>

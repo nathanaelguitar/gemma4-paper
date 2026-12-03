@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source map</title>
+<meta name="description" content="A source-mapped record of a Gemma 4 31B developer-agent tuning campaign that did not beat its base model.">
+<style>
+:root{
+  --ink:#17242c; --muted:#5c6f78; --rule:#d8e0e4; --accent:#8c4a34;
+  --bg:#fbfaf7; --panel:#f3f1ea; --maxw:47rem;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.62}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,74,52,.28)}
+a:hover{border-bottom-color:var(--accent)}
+.layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.2rem;
+  max-width:82rem;margin:0 auto;padding:3rem 2rem 6rem}
+@media(max-width:60rem){.layout{grid-template-columns:1fr;gap:1.5rem;padding:1.5rem 1.2rem 4rem}}
+nav.toc{position:sticky;top:2rem;align-self:start;font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,sans-serif;
+  font-size:.79rem;line-height:1.5;max-height:calc(100vh - 4rem);overflow:auto}
+nav.toc .brand{font-weight:700;font-size:.82rem;letter-spacing:.02em;margin-bottom:.9rem;color:var(--ink)}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:.3rem 0}
+nav.toc a{color:var(--muted);border:0;display:block}
+nav.toc a:hover{color:var(--accent)}
+nav.toc .sec{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--rule)}
+main{min-width:0}
+h1{font-size:2.05rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .6rem;font-weight:700}
+h2{font-size:1.3rem;margin:3rem 0 .9rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-weight:700}
+h3{font-size:1.05rem;margin:2rem 0 .6rem;font-weight:700}
+p{margin:0 0 1rem}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 2.2rem;
+  font-family:ui-sans-serif,-apple-system,sans-serif}
+.abstract{background:var(--panel);padding:1.6rem 1.8rem;border-radius:3px;margin:0 0 2.4rem}
+.abstract h2{border:0;margin:0 0 .7rem;padding:0;font-size:.82rem;letter-spacing:.09em;
+  text-transform:uppercase;font-family:ui-sans-serif,sans-serif;color:var(--muted)}
+.abstract p{font-size:.97rem}
+.abstract p:last-child{margin-bottom:0}
+.abstract+h2{margin-top:2.2rem}
+table{border-collapse:collapse;width:100%;margin:1.4rem 0 2rem;font-size:.86rem;
+  font-family:ui-sans-serif,-apple-system,sans-serif;display:block;overflow-x:auto}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:.5rem .7rem;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:.48rem .7rem;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;
+  background:rgba(23,36,44,.055);padding:.1em .32em;border-radius:2px}
+pre{background:#22292d;color:#e8ece8;padding:1rem 1.1rem;border-radius:3px;overflow-x:auto;font-size:.8rem}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:2.2rem 0}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:2px;background:#fff}
+figcaption{font-family:ui-sans-serif,sans-serif;font-size:.79rem;color:var(--muted);margin-top:.6rem}
+.figgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+@media(max-width:50rem){.figgrid{grid-template-columns:1fr}}
+blockquote{margin:1.4rem 0;padding-left:1.1rem;border-left:2px solid var(--rule);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{font-family:ui-sans-serif,sans-serif;font-size:.8rem;color:var(--muted);
+  border-top:1px solid var(--rule);margin-top:3.4rem;padding-top:1.2rem}
+.foot a{margin-right:1.1rem}
+</style></head>
+<body><div class="layout">
+<nav class="toc">
+<div class="brand">Gemma 4 campaign record</div>
+<ol><li><a href="#source-ids">Source IDs</a></li><li><a href="#table-and-figure-cell-coverage">Table and figure cell coverage</a></li><li><a href="#claims-deliberately-not-promoted-to-findings">Claims deliberately not promoted to findings</a></li></ol>
+<div class="sec"><a href="index.html">← Paper</a><br><a href="tables.html">Tables</a></div>
+</nav>
+<main><h1>Source map</h1><h1 id="evidence-and-source-map">Evidence and source map</h1>
+<p>This map distinguishes raw task evidence, retained analysis, remote read-only aggregates, dashboard snapshots, and claims that remain unverified. Paths beginning with ~/build-tmp are on the authoring Mac. Paths beginning with ~/gemma4 or ~/gemma4-status are on the DGX Spark and were read over ssh spark; the large training JSON was parsed and hashed in place. Google Drive paths use the configured gdrive: rclone remote. The evidence directories were read only.</p>
+<h2 id="source-ids">Source IDs</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claims, table cells, or figure values supported</th>
+<th>Evidence path and type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>Competition harness defaults; 129-task inventory; 14,336-token compaction threshold, interval/overlap/retention, 60-minute default, tool/turn limits, command/verification timeouts</td>
+<td>~/build-tmp/gemma4-evidence-20261202/docs/benchmark.md and cited HARNESS_README.md excerpt. Committed documentation derived from the locally retained harness.</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>Five-minute v8 evaluation limit, 45 calls, 60 turns, 60-second commands, 300-second verification timeout</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/scripts/kaggle_task_config.py, build_kaggle_eval_config. Committed source code for the local screen config.</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>Nine-task untuned base task outcomes, 4/9, exact task IDs, per-task durations, matched protocol (20 min/task, 32,768 context, 4,096 output, 45 calls, 60 turns, 60-second commands, 300-second verification)</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/artifacts/review/spark_primary_base_nine/gemma4-baseline-nine-results-20261127.md; baseline-nine-verified-20261127.json; SHA256SUMS. Retained primary results and verification digests.</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>v8 base/step-10/step-20 paired four-task results, exact task statuses and wall times, prompt/task/split hashes, endpoint, screen invocation</td>
+<td>~/build-tmp/gemma4-evidence-20261202/campaign/adapters/v8-serve-shaped-step10-20261202/PROVENANCE.md and its screens/screen4-task-ids-submission-{base-31b,v8step10,v8step20}/summary.json, records.jsonl, and official/logs/*.log. Committed provenance plus retained raw task records.</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>Step-40 result, step-30 result summary, tool-guard base/step-10 results, step-10 curve caveat, prompt hash and same resolved pair</td>
+<td>~/build-tmp/gemma4-evidence-20261202/campaign/adapters/v8-serve-shaped-step10-20261202/FINDINGS-20261202-curve.md, screens/screen4-task-ids-step40/{summary.json,records.jsonl}, screens/screen4-task-ids-sub-guard-base/{summary.json,records.jsonl}, and screens/tool-discipline-prompt-109d6fb7.diff. Step-30 and step-10 replicate are secondary summary claims in FINDINGS; corresponding raw records were not in the local evidence copy.</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>Kaggle submission IDs, 0.12 earlier base and adapter scores, submission 59254452 bundle identity, score “not reported” at snapshot time, quota/deadline summary</td>
+<td>~/build-tmp/gemma4-status-artifact-20261202/campaign-status-20261202.html, timestamped Dec. 2, 2026 12:20:14 PM Central. Dashboard snapshot, not a Kaggle API response.</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Training JSON row count, per-function call totals, zero submit_patch, system-prompt declaration count, terminal-role counts, file hash</td>
+<td>Spark ~/gemma4/qlora-r2e/artifacts/processed_v2_servedprompt_17472/train.json. Direct read-only Python aggregate and SHA-256 from Spark; 74 MB file was parsed and hashed in place and not copied locally. SHA-256: 35ff83b97e0a0818ae8247b3356c117e186feea48505d5e0b10a7a6b60a6101d. Evidence type: raw dataset plus read-only aggregate.</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Source corpus size 3,231; pooled 2,092; train 1,896; validation 196; token window and longest-row context</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/docs/NUMBERS.md; artifacts/review/snapshot_integrity_processed_v2_servedprompt_17472.json; artifacts/review/snapshot_manifest.json. Committed accounting and hash records.</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>31B training recipe and stop point; nine-task checkpoint totals and solved-set nesting; submit_patch reach rates; context-wall counts; tool-step/repeat/patch-size measures; McNemar p-value; finish-policy mechanism; corrections to prior totals</td>
+<td>Spark ~/gemma4-status/WHY-TRAINING-SUBTRACTS-20261128.md, read over SSH. Retained analysis over verified task shards and source corpus; no arms were rescored during the report.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Multiline edit counts and token-depth exposure in the served-prompt snapshot; train/serve declaration difference and identity suffix</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/docs/TRAINING_COVERAGE_SERVEDPROMPT.md; docs/TRAIN_SERVE_PARITY.md; artifacts/train_serve_parity/parity.json. Committed audit reports. Prompt character/token deltas differ between historical notes, so the paper uses only the stable nine-versus-ten declaration and captured identity field.</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Closing delimiter supervision count, 8,579/8,579 multiline train positions, masked-label count and limitation of supervision</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/docs/LABEL_SUPERVISION.md; artifacts/review/LABEL_SUPERVISION_LAUNCH_SNAPSHOT.md; artifacts/review/delimiter_supervision_v2.json. Committed audit documentation and machine-readable summary.</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>100/300/1,000 target-size claim and E4B 72-episode, 2/24 vs 3/24 vs 2/24 claim</td>
+<td>BRIEF.md in this task directory. This is the only located source for these claims. No corresponding retained primary trial/panel result files were found in the E4B tree or inspected Drive root. Paper marks these as unverified/not measured.</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Planned training duration/cost estimate is not a realized cost; absence of primary per-step/cost records for the 31B run</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/RUNPOD_RUNBOOK.md (the runbook labels its calculations as unexecuted planning estimates); local retained run/provenance inventory. Evidence type: planning document and audit of retained files; realized cost is not measured.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>v8 training parameters, train/validation rows, trainable parameters, held-out evaluation exception, weights-only restart, step times and tokens/second; training log’s 85,094,825,984-byte GPU memory field without a card model</td>
+<td>~/build-tmp/v8-train-20261202/train_v8.py; ~/build-tmp/pod-v8-logs-20261202/runs-v8.log and probe2.log. Script and remote-pod training logs.</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>v8 checkpoint hashes and sizes, run stopped at logged step 49, Drive archive size, submission bundle validation, no v8 Kaggle submission, reported unseen-task tie</td>
+<td>rclone cat gdrive:gemma4-adapters/2026-12-02-v8/ARCHIVE-MANIFEST.md; local v8 PROVENANCE.md. Drive archive manifest plus retained provenance. The unseen-task tie is manifest-only: raw task records, IDs, and per-task outcomes were not available in the reviewed local tree.</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Smoke7 base 2/7 and six adapters at 2/7</td>
+<td>~/build-tmp/gemma4-overnight-20261201/brief-dashboard.md, brief-sol.md, and lane-dashboard.log. Dashboard/brief summaries; raw task-level result files were not found in the retained directory. Treated as reported, not independently verified.</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>Parser behavior: raw substring extraction, no JSON unescaping; actual delimiter-leak/missing-key signature; distinction between real newlines and literal backslash escapes</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/docs/ADAPTER_SUBMISSION_GATE.md; docs/FINDING_escape_conventions.md; corresponding scripts/probe_gemma4_structure.py output under artifacts/audit_review/gemma4_structure_probe.json. Committed parser audit and direct parser probe.</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>Shutdown state; final RunPod deletion of the two pod-local volumes and the <code>qt777odehp</code> network volume (0 pods, 0 network volumes, $0.0000/hr); nnrtv6 three-way SHA-256 verification and excluded-path checks; ilmn8 SHA256SUMS verification; and Drive archive inventory</td>
+<td>../SHUTDOWN-FACTS.md; <code>gdrive:gemma4-adapters/2026-12-02-v8/ARCHIVE-MANIFEST.md</code>; <code>gdrive:gemma4-rlvr-outage-20261129/cycle2-20261130/final-adapter/SHA256SUMS</code>; Drive <code>rclone size</code>/<code>rclone lsjson</code> inventory. Shutdown facts contain the pod/Mac/Drive hash agreement, the Spark per-file and snapshot-archive comparisons, and live shutdown measurements. Per-folder counts and bytes are recorded in <code>paper/tables/archive-index.md</code>.</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>Malformed-call loop counts, fastapi_14077 trace summary 39 bad calls among 48 steps, 244/257 repeated edit calls and zero write_file recovery</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/artifacts/long_context_regressions/v1/README.md, mechanism.md, and fixtures/fastapi_14077__armC_ctrl.json. Committed trace analysis plus a retained fixture reconstructed from saved parsed tool calls. The fixture’s 39/48 denominator is the evidence; the BRIEF’s “39 of 45 calls” wording is not used.</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>Nine training-schema tools versus ten captured tool declarations, including code_analyzer_agent</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/data_prep/schemas.py; data_prep/harness_tools.json; parallel campaign/training/data_prep/ copies. Committed schema and captured ADK declaration JSON.</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>ADK-appended agent identity/description line and measured train/serve prefix difference context</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/data_prep/harness_tools.json (identity_appended); docs/TRAIN_SERVE_PARITY.md. Captured tool/prompt record and parity report.</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>Accepted submission file extensions, .safetensors adapter extension, 3 GiB total limit, nine registered tools, 14,336-token compaction contract</td>
+<td>~/build-tmp/gemma4-evidence-20261202/evaluation/validate_submission.py; docs/benchmark.md; evaluation/README.md. Committed validator and harness-derived documentation.</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>Rank bucket, tokenizer file invalidation via chat_template.jinja, packing guidance</td>
+<td>~/build-tmp/gemma4-evidence-20261202/research/r2e/RUNPOD_RUNBOOK.md sections on adapter validation/packing and docs/ADAPTER_SUBMISSION_GATE.md. Committed operational documentation.</td>
+</tr>
+<tr>
+<td>S24</td>
+<td>submit_patch as captured task-completion action; empty patch/zero patch-size semantics</td>
+<td>~/build-tmp/gemma4-evidence-20261202/submission/prompts/system.md; tool descriptions in research/r2e/data_prep/harness_tools.json; research/r2e/docs/ADAPTER_SUBMISSION_GATE.md. Committed submission prompt and contract.</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>Separate repair-v5c RunPod lane last reported at step 0/702, environment setup failed, no verified checkpoint</td>
+<td>~/build-tmp/gemma4-d2-20261202/train/STATUS.md, updated Dec. 2, 2026 10:27:53 AM CST. Stale local status snapshot; does not establish current pod state or final cost.</td>
+</tr>
+<tr>
+<td>S26</td>
+<td>Final Spark read-only process observation: no matching vLLM/train_v8/train_qlora process; NVIDIA GB10 at 0% GPU utilization</td>
+<td>Read-only commands executed Dec. 2, 2026: ssh spark pgrep for [v]llm serve, [t]rain_v8, and [t]rain_qlora; nvidia-smi --query-gpu=name,utilization.gpu --format=csv,noheader. Direct observational command output, not a shutdown receipt.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="table-and-figure-cell-coverage">Table and figure cell coverage</h2>
+<ul>
+<li>paper/tables/results-nine-task.md and Figure 1: each score/task identity/change cell is S03 + S09.</li>
+<li>paper/tables/results-v8-screen.md and Figure 2: fixed-screen primary rows are S04; step-30, guard analysis, and replicate are S05; unseen-task tie is S15.</li>
+<li>paper/tables/data-call-counts.md and Figure 3: tool-call cells are S07; prompt declaration and terminal-action cells are S07 + S09.</li>
+<li>paper/tables/cost-accounting.md and Figure 4: observed timing cells are S03, S04, or S14; all cost cells are not measured, audited against S13–S15 and the available dashboard/status snapshots.</li>
+<li>paper/tables/instrument-claims-status.md: each row is sourced in its right-hand evidence status and in the corresponding S ID above.</li>
+<li>paper/tables/archive-index.md: per-location Drive counts and byte totals from the close inventory and final-pass <code>rclone size</code>; checksum and shutdown claims are S18.</li>
+</ul>
+<h2 id="claims-deliberately-not-promoted-to-findings">Claims deliberately not promoted to findings</h2>
+<ul>
+<li>Smoke7 and E4B outcomes: only summary/brief evidence was retained; no raw task records.</li>
+<li>Four unseen v8 tasks: the archive manifest reports a 2/4 tie, but raw task IDs and records were unavailable.</li>
+<li>Step-30 and step-10 replicate: a committed findings summary exists, but raw task records were unavailable locally.</li>
+<li>Kaggle 59254452 pending duration at close, final score, and 403 authorization error: not in a primary API response reviewed.</li>
+<li>100/300/1,000 episode-size trials: not measured.</li>
+<li>Realized dollars for the 31B run, v8 run, task screens, or Kaggle slot: not measured. Runbook estimates are projections only.</li>
+<li>Contents of the three remaining RunPod storages: not measured or attributed to archives, and no realized dollar cost for either training run is measured.</li>
+<li>Current state or final charge of the separate RunPod repair-v5c lane: only a stale status snapshot was available.</li>
+<li>Organizer 3,000-second task cap: not reproduced in the local harness contract; local documentation records a 60-minute default and the v8 local screen config uses 5 minutes.</li>
+</ul></main>
+</div></body></html>

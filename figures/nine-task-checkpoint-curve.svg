@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450" viewBox="0 0 820 450" role="img" aria-labelledby="title desc">
+  <title id="title">Verified resolutions across the nine-task checkpoint series</title>
+  <desc id="desc">The untuned base resolves four of nine tasks. QLoRA checkpoints resolve three, two, one, and one tasks at steps 50, 100, 150, and 190.</desc>
+  <rect width="820" height="450" fill="#fbfaf7"/>
+  <text x="74" y="42" fill="#172a35" font-family="Arial,sans-serif" font-size="23" font-weight="700">Nine-task debugging screen</text>
+  <text x="74" y="68" fill="#52636b" font-family="Arial,sans-serif" font-size="14">Patch-bound verified task resolutions · counts, not a forecast</text>
+  <g stroke="#d9dfdc" stroke-width="1">
+    <line x1="100" y1="350" x2="750" y2="350"/>
+    <line x1="100" y1="295" x2="750" y2="295"/>
+    <line x1="100" y1="240" x2="750" y2="240"/>
+    <line x1="100" y1="185" x2="750" y2="185"/>
+    <line x1="100" y1="130" x2="750" y2="130"/>
+    <line x1="100" y1="75" x2="750" y2="75"/>
+  </g>
+  <g fill="#52636b" font-family="Arial,sans-serif" font-size="13" text-anchor="end">
+    <text x="86" y="355">0</text><text x="86" y="300">1</text><text x="86" y="245">2</text>
+    <text x="86" y="190">3</text><text x="86" y="135">4</text><text x="86" y="80">5</text>
+  </g>
+  <line x1="100" y1="350" x2="100" y2="75" stroke="#718087" stroke-width="1.5"/>
+  <line x1="100" y1="350" x2="750" y2="350" stroke="#718087" stroke-width="1.5"/>
+  <line x1="100" y1="130" x2="750" y2="130" stroke="#b35a42" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="744" y="120" text-anchor="end" fill="#9d4e39" font-family="Arial,sans-serif" font-size="12">base reference: 4</text>
+  <polyline points="150,130 295,185 440,240 585,295 730,295" fill="none" stroke="#167f7a" stroke-width="4"/>
+  <g fill="#fbfaf7" stroke="#167f7a" stroke-width="4">
+    <circle cx="150" cy="130" r="8"/><circle cx="295" cy="185" r="8"/><circle cx="440" cy="240" r="8"/>
+    <circle cx="585" cy="295" r="8"/><circle cx="730" cy="295" r="8"/>
+  </g>
+  <g fill="#172a35" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="150" y="111">4/9</text><text x="295" y="166">3/9</text><text x="440" y="221">2/9</text>
+    <text x="585" y="276">1/9</text><text x="730" y="276">1/9</text>
+  </g>
+  <g fill="#52636b" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">
+    <text x="150" y="374">Base</text><text x="295" y="374">Step 50</text><text x="440" y="374">Step 100</text>
+    <text x="585" y="374">Step 150</text><text x="730" y="374">Step 190</text>
+  </g>
+  <text x="410" y="414" text-anchor="middle" fill="#52636b" font-family="Arial,sans-serif" font-size="12">Nine selected debugging tasks; base/checkpoints share the retained instrument.</text>
+  <text x="410" y="434" text-anchor="middle" fill="#52636b" font-family="Arial,sans-serif" font-size="11">Source: S03, S09. Step 150 is corrected to 1/9.</text>
+</svg>
