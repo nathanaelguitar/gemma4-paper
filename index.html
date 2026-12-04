@@ -1,8 +1,82 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>When tool-use supervision subtracts capability: a record of Gemma 4 developer-agent tuning</title>
-<meta name="description" content="A source-mapped record of a Gemma 4 31B developer-agent tuning campaign that did not beat its base model.">
+<title>When tool-use supervision subtracts capability · Gemma 4 on Kaggle</title>
+<meta name="description" content="A source-mapped record of a Gemma 4 31B QLoRA campaign for Google&#x27;s Gemma 4 Developer Agent Competition on Kaggle: six adapters, none beating the untuned base.">
+<meta name="author" content="Nathanael Gill">
+<meta name="keywords" content="Gemma 4, Gemma 4 31B, QLoRA, LoRA fine-tuning, developer agent, tool calling, software-engineering agent, Kaggle, Google DeepMind, negative result, reproducibility">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://nathanaelguitar.github.io/gemma4-paper/">
+<link rel="me" href="https://www.linkedin.com/in/nathanaelgill/">
+<link rel="me" href="https://github.com/nathanaelguitar">
+<link rel="me" href="https://nathanaelguitar.github.io/">
+<link rel="alternate" type="text/markdown" href="https://nathanaelguitar.github.io/gemma4-paper/main.md" title="Markdown source">
+<meta property="og:site_name" content="Nathanael Gill — selected work">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When tool-use supervision subtracts capability · Gemma 4 on Kaggle">
+<meta property="og:description" content="A source-mapped record of a Gemma 4 31B QLoRA campaign for Google&#x27;s Gemma 4 Developer Agent Competition on Kaggle: six adapters, none beating the untuned base.">
+<meta property="og:url" content="https://nathanaelguitar.github.io/gemma4-paper/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nathanaelguitar.github.io/gemma4-paper/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When tool-use supervision subtracts capability · Gemma 4 on Kaggle">
+<meta name="twitter:image" content="https://nathanaelguitar.github.io/gemma4-paper/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When tool-use supervision subtracts capability · Gemma 4 on Kaggle">
+<meta name="twitter:description" content="A source-mapped record of a Gemma 4 31B QLoRA campaign for Google&#x27;s Gemma 4 Developer Agent Competition on Kaggle: six adapters, none beating the untuned base.">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "When tool-use supervision subtracts capability: a record of Gemma 4 developer-agent tuning",
+ "abstract": "This report records a small developer-agent tuning campaign around the 31B Gemma 4 instruction model. The primary comparison used a nine-task debugging instrument with patch-bound verification. The untuned base resolved 4/9 tasks. Four QLoRA checkpoints resolved 3/9, 2/9, 1/9, and 1/9 at steps 50, 100, 150, and 190. Each later solved set was a subset of the earlier one. No adapter solved a task the base did not solve.",
+ "author": {
+  "@type": "Person",
+  "name": "Nathanael Gill",
+  "url": "https://nathanaelguitar.github.io/",
+  "sameAs": [
+   "https://www.linkedin.com/in/nathanaelgill/",
+   "https://github.com/nathanaelguitar"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Canopy AI LLC",
+  "url": "https://canopychat.app/"
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-04",
+ "url": "https://nathanaelguitar.github.io/gemma4-paper/",
+ "mainEntityOfPage": "https://nathanaelguitar.github.io/gemma4-paper/",
+ "inLanguage": "en",
+ "keywords": "Gemma 4, Gemma 4 31B, QLoRA, LoRA fine-tuning, developer agent, tool calling, software-engineering agent, Kaggle, Google DeepMind, negative result, reproducibility",
+ "about": [
+  {
+   "@type": "Thing",
+   "name": "Gemma 4"
+  },
+  {
+   "@type": "Thing",
+   "name": "Low-rank adaptation"
+  },
+  {
+   "@type": "Thing",
+   "name": "Tool use by language models"
+  },
+  {
+   "@type": "Thing",
+   "name": "Gemma 4 Developer Agent Competition"
+  }
+ ],
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Nathanael Gill — selected work",
+  "url": "https://nathanaelguitar.github.io/"
+ },
+ "sameAs": [
+  "https://github.com/nathanaelguitar/gemma4-paper"
+ ]
+}</script>
 <style>
 :root{
   --ink:#17242c; --muted:#5c6f78; --rule:#d8e0e4; --accent:#8c4a34;
@@ -26,10 +100,14 @@ nav.toc a{color:var(--muted);border:0;display:block}
 nav.toc a:hover{color:var(--accent)}
 nav.toc .sec{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--rule)}
 main{min-width:0}
-h1{font-size:2.05rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .6rem;font-weight:700}
+h1{font-size:2.05rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .55rem;font-weight:700}
 h2{font-size:1.3rem;margin:3rem 0 .9rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-weight:700}
 h3{font-size:1.05rem;margin:2rem 0 .6rem;font-weight:700}
 p{margin:0 0 1rem}
+.kicker{font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.74rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+.byline{font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.85rem;color:var(--muted);margin:0 0 1.5rem}
+.byline a{color:var(--accent)}
 .sub{color:var(--muted);font-size:.92rem;margin:0 0 2.2rem;
   font-family:ui-sans-serif,-apple-system,sans-serif}
 .abstract{background:var(--panel);padding:1.6rem 1.8rem;border-radius:3px;margin:0 0 2.4rem}
@@ -62,9 +140,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
 <nav class="toc">
 <div class="brand">Gemma 4 campaign record</div>
 <ol><li><a href="#1-introduction-and-problem">1. Introduction and problem</a></li><li><a href="#2-competition-and-evaluation-regime">2. Competition and evaluation regime</a></li><li><a href="#3-data-construction-action-coverage-and-size-targets">3. Data: construction, action coverage, and size targets</a></li><li><a href="#4-training">4. Training</a></li><li><a href="#5-instruments-and-what-they-can-resolve">5. Instruments and what they can resolve</a></li><li><a href="#6-results">6. Results</a></li><li><a href="#7-why-training-may-have-subtracted-capability">7. Why training may have subtracted capability</a></li><li><a href="#8-harness-and-packaging-findings">8. Harness and packaging findings</a></li><li><a href="#9-threats-to-validity-confounds-and-unmeasured-items">9. Threats to validity, confounds, and unmeasured items</a></li><li><a href="#10-reproducibility">10. Reproducibility</a></li><li><a href="#11-what-we-would-do-differently">11. What we would do differently</a></li><li><a href="#12-shutdown-record-2026-12-02">12. Shutdown record (2026-12-02)</a></li><li><a href="#13-final-standings-and-the-winning-solution">13. Final standings and the winning solution</a></li><li><a href="#figures">Figures</a></li></ol>
-<div class="sec"><a href="tables.html">Six tables</a><br><a href="sources.html">Claim-to-evidence map</a><br><a href="main.md">Markdown source</a></div>
+<div class="sec"><a href="index.html">The paper</a><br><a href="tables.html">Six tables</a><br><a href="sources.html">Claim-to-evidence map</a><br><a href="main.md">Markdown source</a><br><a href="https://nathanaelguitar.github.io/">Portfolio</a></div>
 </nav>
-<main><h1>When tool-use supervision subtracts capability: a record of Gemma 4 developer-agent tuning</h1><p class='sub'>Campaign record · evidence cutoff 2026-12-02 · <a href='tables.html'>Tables</a> · <a href='sources.html'>Source map</a></p><section class="abstract"><h2>Abstract</h2><p>This report records a small developer-agent tuning campaign around the 31B Gemma 4 instruction model. The primary comparison used a nine-task debugging instrument with patch-bound verification. The untuned base resolved 4/9 tasks. Four QLoRA checkpoints resolved 3/9, 2/9, 1/9, and 1/9 at steps 50, 100, 150, and 190. Each later solved set was a subset of the earlier one. No adapter solved a task the base did not solve. The sample is too small to rank checkpoints statistically; an exact paired McNemar comparison of base against step 190 gives p = 0.25.</p>
+<main><p class="kicker">Google · The Gemma 4 Developer Agent Competition, hosted on Kaggle</p><h1>When tool-use supervision subtracts capability: a record of Gemma 4 developer-agent tuning</h1><p class="sub">Campaign record · evidence cutoff 2026-12-02 · <a href="tables.html">Tables</a> · <a href="sources.html">Source map</a></p><p class="byline"><a href="https://nathanaelguitar.github.io/">Nathanael Gill</a> · Canopy AI · <a href="https://www.linkedin.com/in/nathanaelgill/">LinkedIn</a> · <a href="https://github.com/nathanaelguitar">GitHub</a> · <a href="https://github.com/nathanaelguitar/gemma4-paper">Repository</a></p><section class="abstract"><h2>Abstract</h2><p>This report records a small developer-agent tuning campaign around the 31B Gemma 4 instruction model. The primary comparison used a nine-task debugging instrument with patch-bound verification. The untuned base resolved 4/9 tasks. Four QLoRA checkpoints resolved 3/9, 2/9, 1/9, and 1/9 at steps 50, 100, 150, and 190. Each later solved set was a subset of the earlier one. No adapter solved a task the base did not solve. The sample is too small to rank checkpoints statistically; an exact paired McNemar comparison of base against step 190 gives p = 0.25.</p>
 <p>An audit of the training snapshot found a sharp target-action omission: 1,896 demonstrations contained 22,798 calls to four file and command tools, but no submit_patch call, even though every system prompt declared that tool. Of the episodes, 1,891 ended with assistant prose rather than a tool call. Evaluation traces also showed that adapters reached submit_patch less often than the base and more often died at the context boundary. This is a plausible mechanism for capability loss, not an isolated causal experiment.</p>
 <p>A separate, serve-shaped 31B run produced mixed results on a four-task screen: base 1/4; checkpoint steps 10, 20, 30, and 40 recorded 2/4, 1/4, 1/4, and 2/4. Step 40 therefore breaks any claim that the later curve was monotonically worse. A four-line prompt guard also raised the base to 2/4 on the same four tasks, resolving the same pair as step 10. Four additional tasks were summarized as a tie, 2/4 versus 2/4, but their raw records were not present in the retained evidence tree. None of these small screens is a competition score or a forecast.</p>
 <p>The practical result is negative and useful: the 190-step run did not improve the measured debugging suite, the likely training-data mechanism is identifiable and repairable in principle, and the later small screen does not isolate adapter effects from prompt effects. Several campaign claims, including smoke7, an E4B panel, the final Kaggle pending duration, target dataset sizes, and dollar costs, remain unverified or not measured.</p></section><h2 id="1-introduction-and-problem">1. Introduction and problem</h2>
@@ -401,5 +479,5 @@ exists, so it does not undercut the nine-task result in Section 6. It is equally
 adapter claim: a scoring exploit says nothing about whether tool-use supervision helps or hurts. If
 Google DeepMind and Kaggle invalidate the entry, the board's best honest score remains 0.22. The same lesson the
 nine-task instrument taught — that a number is only as good as the mechanism producing it — applies
-to the top of this leaderboard as well. [S28]</p></main>
+to the top of this leaderboard as well. [S28]</p><p class="foot"><a href="https://nathanaelguitar.github.io/">Nathanael Gill — selected work</a><a href="https://github.com/nathanaelguitar/gemma4-paper">Repository</a><a href="https://www.linkedin.com/in/nathanaelgill/">LinkedIn</a><a href="https://github.com/nathanaelguitar">GitHub</a><a href="https://nathanaelguitar.github.io/gemma4-paper/">Paper</a></p></main>
 </div></body></html>

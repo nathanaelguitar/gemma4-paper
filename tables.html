@@ -1,8 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tables — Gemma 4 campaign record</title>
-<meta name="description" content="A source-mapped record of a Gemma 4 31B developer-agent tuning campaign that did not beat its base model.">
+<title>Results tables — Gemma 4 developer-agent campaign</title>
+<meta name="description" content="Standalone result, data, instrument-status, cost, and archive tables from a Gemma 4 31B QLoRA developer-agent campaign on Kaggle.">
+<meta name="author" content="Nathanael Gill">
+<meta name="keywords" content="Gemma 4, Gemma 4 31B, QLoRA, LoRA fine-tuning, developer agent, tool calling, software-engineering agent, Kaggle, Google DeepMind, negative result, reproducibility">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://nathanaelguitar.github.io/gemma4-paper/tables.html">
+<link rel="me" href="https://www.linkedin.com/in/nathanaelgill/">
+<link rel="me" href="https://github.com/nathanaelguitar">
+<link rel="me" href="https://nathanaelguitar.github.io/">
+<link rel="alternate" type="text/markdown" href="https://nathanaelguitar.github.io/gemma4-paper/main.md" title="Markdown source">
+<meta property="og:site_name" content="Nathanael Gill — selected work">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Results tables — Gemma 4 developer-agent campaign">
+<meta property="og:description" content="Standalone result, data, instrument-status, cost, and archive tables from a Gemma 4 31B QLoRA developer-agent campaign on Kaggle.">
+<meta property="og:url" content="https://nathanaelguitar.github.io/gemma4-paper/tables.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nathanaelguitar.github.io/gemma4-paper/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Results tables — Gemma 4 developer-agent campaign">
+<meta name="twitter:image" content="https://nathanaelguitar.github.io/gemma4-paper/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Results tables — Gemma 4 developer-agent campaign">
+<meta name="twitter:description" content="Standalone result, data, instrument-status, cost, and archive tables from a Gemma 4 31B QLoRA developer-agent campaign on Kaggle.">
 <style>
 :root{
   --ink:#17242c; --muted:#5c6f78; --rule:#d8e0e4; --accent:#8c4a34;
@@ -26,10 +48,14 @@ nav.toc a{color:var(--muted);border:0;display:block}
 nav.toc a:hover{color:var(--accent)}
 nav.toc .sec{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--rule)}
 main{min-width:0}
-h1{font-size:2.05rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .6rem;font-weight:700}
+h1{font-size:2.05rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .55rem;font-weight:700}
 h2{font-size:1.3rem;margin:3rem 0 .9rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-weight:700}
 h3{font-size:1.05rem;margin:2rem 0 .6rem;font-weight:700}
 p{margin:0 0 1rem}
+.kicker{font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.74rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+.byline{font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.85rem;color:var(--muted);margin:0 0 1.5rem}
+.byline a{color:var(--accent)}
 .sub{color:var(--muted);font-size:.92rem;margin:0 0 2.2rem;
   font-family:ui-sans-serif,-apple-system,sans-serif}
 .abstract{background:var(--panel);padding:1.6rem 1.8rem;border-radius:3px;margin:0 0 2.4rem}
@@ -62,9 +88,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
 <nav class="toc">
 <div class="brand">Gemma 4 campaign record</div>
 <ol><li><a href="#t-archive-index">archive index</a></li><li><a href="#t-cost-accounting">cost accounting</a></li><li><a href="#t-data-call-counts">data call counts</a></li><li><a href="#t-instrument-claims-status">instrument claims status</a></li><li><a href="#t-results-nine-task">results nine task</a></li><li><a href="#t-results-v8-screen">results v8 screen</a></li></ol>
-<div class="sec"><a href="index.html">← Paper</a><br><a href="sources.html">Source map</a></div>
+<div class="sec"><a href="index.html">← Paper</a><br><a href="sources.html">Source map</a><br><a href="https://nathanaelguitar.github.io/">Portfolio</a></div>
 </nav>
-<main><h1>Tables</h1><p class='sub'>Standalone result, data, instrument-status, cost, and archive tables.</p><h1 id="drive-archive-index">Drive archive index</h2>
+<main><h1>Tables</h1><p class='sub'>Standalone result, data, instrument-status, cost, and archive tables from the <a href='index.html'>campaign record</a>.</p><h1 id="drive-archive-index">Drive archive index</h2>
 <p>This index records the Drive inventory at shutdown close. Object counts and byte totals are recursive
 <code>rclone size</code> results; aggregate rows include the child locations and must not be added to them. The
 <code>gemma4-paper-20261202</code> row is the inventory before this final-pass sync, so the updated paper tree and
@@ -521,5 +547,5 @@ All three were deleted on 2026-12-02 after they proved unreadable, leaving RunPo
 </tr>
 </tbody>
 </table>
-<p>Evidence: S04, S05, and S15 in SOURCES.md. Base, step 10, step 20, and step 40 raw summaries/records are retained. Step 30 and the replicate are reported by a committed findings note. The four-task unseen tie appears in the archive manifest without raw records or task identities.</p></main>
+<p>Evidence: S04, S05, and S15 in SOURCES.md. Base, step 10, step 20, and step 40 raw summaries/records are retained. Step 30 and the replicate are reported by a committed findings note. The four-task unseen tie appears in the archive manifest without raw records or task identities.</p><p class="foot"><a href="https://nathanaelguitar.github.io/">Nathanael Gill — selected work</a><a href="https://github.com/nathanaelguitar/gemma4-paper">Repository</a><a href="https://www.linkedin.com/in/nathanaelgill/">LinkedIn</a><a href="https://github.com/nathanaelguitar">GitHub</a><a href="https://nathanaelguitar.github.io/gemma4-paper/">Paper</a></p></main>
 </div></body></html>

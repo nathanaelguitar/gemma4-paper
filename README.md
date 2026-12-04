@@ -1,35 +1,51 @@
-# Gemma 4 developer-agent campaign record
+# When tool-use supervision subtracts capability
 
-This is a publication-shaped, source-mapped record of the Gemma 4 31B developer-agent tuning campaign, with a separate account of the December 2 serve-shaped v8 run. It preserves the negative nine-task result, the training-data terminal-action gap, a mixed four-task screen, and evidence gaps that prevent stronger claims.
+**A source-mapped record of the Gemma 4 31B developer-agent tuning campaign submitted to
+[Google – The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent) on Kaggle.**
 
-## Bottom line
+**Nathanael Gill** · Canopy AI
+[Portfolio](https://nathanaelguitar.github.io/) ·
+[LinkedIn](https://www.linkedin.com/in/nathanaelgill/) ·
+[GitHub](https://github.com/nathanaelguitar)
 
-- The untuned 31B base resolved 4/9 verified tasks; checkpoints at steps 50, 100, 150, and 190 resolved 3/9, 2/9, 1/9, and 1/9 on that same debugging instrument.
-- The 1,896-row training file contained 22,798 calls to four tools and zero submit_patch calls; 1,891 episodes ended in assistant prose despite every prompt declaring submit_patch.
-- The later v8 four-task curve was 1/4 → 2/4 → 1/4 → 1/4 → 2/4; a prompt-only guard also reached 2/4 on the same task pair, so this screen does not isolate a weight effect.
-- Smoke7, E4B, unseen-task, final Kaggle pending-duration, and dollar-cost claims are marked unverified or not measured where primary records were unavailable.
-- RunPod was emptied completely: zero pods, zero network volumes, $0.0000/hr spend, $56.31 balance. Three unreadable storages were deleted on the owner's decision rather than kept for $0.071/hr; their contents are unrecoverable and no reported number depends on them. The Spark `lora-multi` container was stopped and retained; no Gemma process matched, GPU utilization was 0%, and memory use was 10.5 GB of 124.6 GB. See §12.
+Read the paper: **https://nathanaelguitar.github.io/gemma4-paper/**
 
-## Artifacts
+---
 
-- main.md — full paper, including methods, results, limitations, and reproduction notes.
-- tables/ — standalone result, data, instrument-status, cost, and Drive archive index tables.
-- figures/ — SVG versions of the nine-task curve, four-task screen, training tool-call counts, and cost evidence ledger.
-- ../SOURCES.md — claim-to-evidence map and explicit missing-source register.
+## Abstract
 
-## Durable locations
+This report records a small developer-agent tuning campaign around the 31B Gemma 4 instruction
+model, run against a nine-task debugging instrument with patch-bound verification. The untuned base
+resolved 4/9 tasks; four QLoRA checkpoints resolved 3/9, 2/9, 1/9, and 1/9 at steps 50, 100, 150, and
+190, and each later solved set was a subset of the earlier one. No adapter solved a task the base did
+not solve. An audit of the training snapshot found the likely mechanism: 1,896 demonstrations
+contained 22,798 calls to four file and command tools and zero `submit_patch` calls, even though every
+system prompt declared that tool. A separate serve-shaped run produced a mixed four-task screen that a
+prompt-only guard matched, so it does not isolate a weight effect.
 
-## Published site
+The practical result is negative and useful: the 190-step run did not improve the measured debugging
+suite, and the training-data mechanism behind that is identifiable and repairable in principle.
 
-The paper is on GitHub Pages at **https://nathanaelguitar.github.io/gemma4-paper/**, served from the
-public repository `nathanaelguitar/gemma4-paper` (branch `main`, root). Pages could not be enabled on this
-private repository on the current plan, so the published site lives in its own repository and holds only
-the built site. `build-site.py` in this paper directory regenerates it.
+## What is here
 
-- Paper repository: github.com/nathanaelguitar/gemma4-developer-agent, branch paper/campaign-record-20261202; the paper and source map are committed there.
-- Drive paper copy: gdrive:gemma4-paper-20261202/.
-- v8 adapter archive: gdrive:gemma4-adapters/2026-12-02-v8/; checkpoints, logs, bundle, hashes, and archive manifest.
-- v8 source and screen records: ~/build-tmp/gemma4-evidence-20261202/campaign/adapters/v8-serve-shaped-step10-20261202/.
-- Nine-task records and data audit: ~/build-tmp/gemma4-evidence-20261202/research/r2e/ plus Spark ~/gemma4-status/WHY-TRAINING-SUBTRACTS-20261128.md.
-- Large raw training file: Spark ~/gemma4/qlora-r2e/artifacts/processed_v2_servedprompt_17472/train.json; it is 74 MB, remains on Spark, and is identified by SHA-256 in SOURCES.md.
-- Campaign status snapshot: ~/build-tmp/gemma4-status-artifact-20261202/campaign-status-20261202.html.
+| Path | What it holds |
+|---|---|
+| `main.md` | The full paper: methods, results, limitations, reproduction notes, shutdown record. |
+| `tables/` | Standalone result, data, instrument-status, cost, and archive tables. |
+| `figures/` | SVG versions of the nine-task curve, four-task screen, training tool-call counts, and cost ledger. |
+| `../SOURCES.md` | Claim-to-evidence map (S01–S29) and the register of claims not promoted to findings. |
+| `build-site.py` | Regenerates the published site from `main.md`, `tables/`, and `SOURCES.md`. |
+
+## What the record refuses to claim
+
+The paper is deliberately narrower than the campaign brief. It does not claim statistical ranking
+between checkpoints on a nine-task instrument (exact paired McNemar, base against step 190, gives
+p = 0.25), does not treat the four-task screen as a competition score, and marks smoke7, the E4B
+panel, target dataset sizes, and dollar costs as unverified or not measured where primary records
+were missing. The first-place solution's reported score came from an exploit of the scoring harness,
+documented here as reported by other participants, not as a modelling result.
+
+## Citation
+
+> Gill, N. (2026). *When tool-use supervision subtracts capability: a record of Gemma 4
+> developer-agent tuning.* Canopy AI. https://nathanaelguitar.github.io/gemma4-paper/
