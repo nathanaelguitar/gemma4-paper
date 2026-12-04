@@ -24,6 +24,11 @@ The evidence supports a narrower conclusion than “fine-tuning is harmful” or
 
 ## 2. Competition and evaluation regime
 
+The setting was **Google – The Gemma 4 Developer Agent Competition**, a Kaggle-hosted, Google DeepMind
+sponsored hackathon run from 2026-09-23 to 2026-12-02, with an entry and team-merger deadline of
+2026-11-25 and a final submission deadline of 2026-12-02 23:59 UTC. It offered $65,000 across three
+places ($37,000, $18,000, $10,000), with a separate $35,000 paper track. [S29]
+
 The competition harness evaluates repository tasks by applying the agent’s captured patch and running task-specific verification. The retained harness documentation describes 129 tasks in the evaluation set, an official compaction threshold of 14,336 tokens, compaction interval 15, overlap 2, retention size 5, and default evaluation limits of 60 minutes, 100 tool calls, and 500 turns. It separately records command and verification limits of 300 seconds. These are local harness documentation values, not a live API response. The brief’s 3,000-second-per-task figure was not found in the primary contract files inspected; it should not be repeated as verified. [S01, S02]
 
 The nine-task debugging instrument was deliberately smaller and used different limits: 20 minutes per task, 32,768 context tokens, 4,096 output tokens, 45 tool calls, 60 turns, 60-second commands, 300-second verification, and concurrency two. Its retained protocol does not document the official 14,336-token compaction configuration, so comparability on compaction behavior is not established; its time limit also differed from the harness’s documented 60-minute default. [S01, S03]
@@ -270,6 +275,11 @@ runs; no such cost is measured anywhere in this paper.
 Kaggle closed the competition on 2026-12-02 23:59 UTC and marked the final leaderboard verified; the
 results were read here directly from the competition API on 2026-12-04. [S27]
 
+**The outcome, stated plainly: no prize.** This was a $65,000, three-place competition hosted by Kaggle
+and sponsored by Google DeepMind (Section 2), and this entry finished outside the medals. The rest of
+this section records what the score does and does not measure, because in this particular competition
+the top of the board and the rest of it are not on the same axis. [S29]
+
 **Our final score is 0.13, not the 0.12 of the deadline-day submission.** The competition reports a
 single score per team, and ours comes from submission 59183208, the Cycle-4 RFT adapter submitted on
 2026-12-01, whose public and private scores are both recorded. The submission that consumed the last
@@ -292,7 +302,7 @@ describe using defects in the scoring harness so that tests register as passed �
 that records a pass without running the test, and one that returns expected values only while the
 target test executes — rather than improving the submitted agent. The authors present this as an
 investigation of whether SWE-style benchmarks are exploitable, state that they consider it within the
-rules, and note that one such route was closed by the host on 2026-11-18. Discussion of the writeup
+rules, and note that one such route was closed by the organizers on 2026-11-18. Discussion of the writeup
 splits between readers who treat it as a useful integrity finding and readers who treat it as
 leaderboard manipulation, and the disposition under the rules was still pending when this section was
 written. The title and authorship are verified from the writeup page; the mechanism and the pending
@@ -302,6 +312,6 @@ disposition are secondary, from participants' summaries rather than from the wri
 **What that does and does not change.** The 0.34 is not evidence that a stronger post-trained agent
 exists, so it does not undercut the nine-task result in Section 6. It is equally not evidence for the
 adapter claim: a scoring exploit says nothing about whether tool-use supervision helps or hurts. If
-the host invalidates the entry, the board's best honest score remains 0.22. The same lesson the
+Google DeepMind and Kaggle invalidate the entry, the board's best honest score remains 0.22. The same lesson the
 nine-task instrument taught — that a number is only as good as the mechanism producing it — applies
 to the top of this leaderboard as well. [S28]
