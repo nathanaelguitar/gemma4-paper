@@ -30,7 +30,7 @@ The nine-task debugging instrument was deliberately smaller and used different l
 
 The later four-task serve-shaped screen was labeled official in run metadata and used the frozen official prompt and split. However, the retained task configuration set five minutes per task, 45 calls, 60 turns, 60-second commands, and 300-second verification. The official token threshold was 14,336, but no episode in the screen record is shown to have crossed it. This screen was therefore closer to the serving and prompt path than the nine-task series, but it did not reproduce the full task budget in the retained harness documentation. [S04, S05]
 
-The exact evaluation setting for the reported smoke7 and E4B panel claims could not be reconstructed from retained task-level configuration and records. The Kaggle competition score is a separate measure: a December 2 dashboard snapshot recorded an earlier trained adapter and the untuned base both at 0.12, while the final daily slot was used by submission 59254452, described in that snapshot as base weights plus a guard prompt and no adapter. The final submission’s score was “not reported” in the snapshot. The claimed pending interval at close and the claimed 403 competitions.participate response do not appear in a primary API record reviewed for this report. [S06]
+The exact evaluation setting for the reported smoke7 and E4B panel claims could not be reconstructed from retained task-level configuration and records. The Kaggle competition score is a separate measure: a December 2 dashboard snapshot recorded an earlier trained adapter and the untuned base both at 0.12, while the final daily slot was used by submission 59254452, described in that snapshot as base weights plus a guard prompt and no adapter. The snapshot did not report that submission’s score; the competition API later returned 0.08 public and 0.12 private for it, against a team score of 0.13 (Section 13). The claimed pending interval at close and the claimed 403 competitions.participate response do not appear in a primary API record reviewed for this report. [S06, S27]
 
 ## 3. Data: construction, action coverage, and size targets
 
@@ -120,7 +120,7 @@ On the fixed four-task screen, the result sequence was 1/4 for base, 2/4 at step
 
 The step-10/base pairwise movement is one task on a set of four. Step 10 resolved rich_3006 in 140.5 seconds while base failed to resolve it after 337.6 seconds; those durations are descriptive records for this screen, not evidence of a general speedup. Both base and step 10 resolved fastapi_14492, while both failed fastapi_15763 and rich_3935. Step 40 resolved the same two as step 10; its unsuccessful traces on the other two differ in stopping behavior. The prompt-only guard reaches the same resolved pair as step 10. [S04, S05]
 
-The competition submissions provide context but do not rescue the adapter claim. The December 2 dashboard shows an earlier trained adapter at 0.12, matching the untouched base’s 0.12. It describes the final consumed slot as base plus guard prompt without an adapter, with score not reported at snapshot time. No v8 adapter was submitted. The asserted final pending duration and API authorization error were not corroborated by a primary response in the retained evidence. [S06, S15]
+The competition submissions provide context but do not rescue the adapter claim. The December 2 dashboard shows an earlier trained adapter at 0.12, matching the untouched base’s 0.12. It describes the final consumed slot as base plus guard prompt without an adapter, with score not reported at snapshot time; that score is now known and appears in Section 13. No v8 adapter was submitted. The asserted final pending duration and API authorization error were not corroborated by a primary response in the retained evidence. [S06, S15, S27]
 
 ## 7. Why training may have subtracted capability
 
@@ -264,3 +264,44 @@ deleted volumes.
 This record cannot establish what the three deleted storages contained, because none was inventoried before
 deletion. Their contents are unrecoverable. It also cannot state any realized dollar cost for the training
 runs; no such cost is measured anywhere in this paper.
+
+## 13. Final standings and the winning solution
+
+Kaggle closed the competition on 2026-12-02 23:59 UTC and marked the final leaderboard verified; the
+results were read here directly from the competition API on 2026-12-04. [S27]
+
+**Our final score is 0.13, not the 0.12 of the deadline-day submission.** The competition reports a
+single score per team, and ours comes from submission 59183208, the Cycle-4 RFT adapter submitted on
+2026-12-01, whose public and private scores are both recorded. The submission that consumed the last
+daily slot on 2026-12-02, 59254452, described as base weights plus a tool-discipline guard prompt and
+no adapter, scored 0.08 public and 0.12 private. It was therefore weaker than the adapter already in
+the selection, and the final standing is the adapter's. The earlier record's "score not reported at
+snapshot time" is resolved by that number; the pending-duration and authorization claims remain
+uncorroborated. [S06, S27]
+
+**Where that lands.** The 0.13 block is large: reading the board directly returned 6,100 rows before
+rate limiting, and 1,441 of them sit at 0.13, with our row inside that block. A participant's
+published count puts the field at 7,238 teams. The bronze boundary, roughly the top 10 percent, falls
+inside the 954-team block at 0.17, so 0.13 was outside the medals on any reading. The blocks above us
+were 1,694 teams at 0.15, 253 at 0.18, 37 at 0.20, and 3 at 0.22. [S27, S28]
+
+**The first place score of 0.34 does not measure a better agent.** The winning entry is the team of
+Yurnero, Alehandreus, and conor. Its writeup, titled "[1st place solution] On the Robustness and
+Integrity of SWE Benchmarks" and published on 2026-12-02, is reported by other participants to
+describe using defects in the scoring harness so that tests register as passed — including a route
+that records a pass without running the test, and one that returns expected values only while the
+target test executes — rather than improving the submitted agent. The authors present this as an
+investigation of whether SWE-style benchmarks are exploitable, state that they consider it within the
+rules, and note that one such route was closed by the host on 2026-11-18. Discussion of the writeup
+splits between readers who treat it as a useful integrity finding and readers who treat it as
+leaderboard manipulation, and the disposition under the rules was still pending when this section was
+written. The title and authorship are verified from the writeup page; the mechanism and the pending
+disposition are secondary, from participants' summaries rather than from the writeup text read here.
+[S28]
+
+**What that does and does not change.** The 0.34 is not evidence that a stronger post-trained agent
+exists, so it does not undercut the nine-task result in Section 6. It is equally not evidence for the
+adapter claim: a scoring exploit says nothing about whether tool-use supervision helps or hurts. If
+the host invalidates the entry, the board's best honest score remains 0.22. The same lesson the
+nine-task instrument taught — that a number is only as good as the mechanism producing it — applies
+to the top of this leaderboard as well. [S28]
